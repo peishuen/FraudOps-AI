@@ -1,0 +1,17 @@
+# Data files and local databases
+data/raw/
+data/transactions.duckdb
+data/chroma_db/
+
+# Trained model binaries
+ml/artifacts/
+
+# Python cache and environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local IDE and secrets
+.vscode/
+.env

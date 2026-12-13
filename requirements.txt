@@ -1,0 +1,10 @@
+# Core data and database libraries
+pandas
+numpy
+duckdb
+
+# Machine learning and explainability
+scikit-learn
+lightgbm
+shap
+joblib
