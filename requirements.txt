@@ -12,3 +12,9 @@ joblib
 # Vector database and local embeddings for Policy RAG
 chromadb
 sentence-transformers
+
+# LLM orchestration, Qwen OpenAI-compatible client and output validation
+python-dotenv
+pydantic
+langchain-openai
+langgraph
