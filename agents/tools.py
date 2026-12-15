@@ -304,8 +304,11 @@ class PolicyRAGTool:
         self.persist_dir = Path(persist_dir)
         self.persist_dir.mkdir(parents=True, exist_ok=True)
 
-        # load the local BGE embedding model
-        self.embedder = SentenceTransformer(model_name)
+        # load the local BGE embedding model from cache first to avoid HuggingFace rate limits
+        try:
+            self.embedder = SentenceTransformer(model_name, local_files_only=True)
+        except Exception:
+            self.embedder = SentenceTransformer(model_name)
 
         # open persistent ChromaDB client and collection
         self.client = chromadb.PersistentClient(path=str(self.persist_dir))

@@ -42,3 +42,15 @@ class CaseReport(BaseModel):
     sar_summary: str = Field(
         description="Clear compliance summary justifying the recommended action"
     )
+
+class RunMetrics(BaseModel):
+    '''Tracks model routing, latency, token usage, cost, and guardrail status.'''
+
+    routing_mode: Literal["routed", "all_strong"]
+    latency_seconds: float
+    input_tokens: int
+    output_tokens: int
+    total_tokens: int
+    estimated_api_cost_usd: float
+    guardrail_passed: bool
+    guardrail_retries: int
