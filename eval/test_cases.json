@@ -1,0 +1,349 @@
+[
+  {
+    "transaction_id": "f3446750033314a1acc8adc95528664c",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0023,
+    "amount": 28.75,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "44dda0c8e0ba6e9dd08f11f48b1d82e9",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0001,
+    "amount": 34.9,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "fce161fafdfaec76d6ff5fe8b420305f",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9589,
+    "amount": 1032.46,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "c441999e7a6fbb82de09cae66a8e5184",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0,
+    "amount": 92.33,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "4f1fd8538fb4c08d4690ee524ab72bb4",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0,
+    "amount": 66.74,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "b09809baafb08f85624265642ceb0a16",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9609,
+    "amount": 1024.61,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "4261a9182ac0542ce9cb27f04e4cc4fd",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9623,
+    "amount": 966.67,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-02",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "d182ee3957af326355d7b802da1ed691",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0003,
+    "amount": 4.81,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "b100093dc57dbd8cb7146a7790e8a91b",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0006,
+    "amount": 137.34,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "b808e7b438b394868038a4fdb52bfadd",
+    "case_type": "borderline_fp",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.5922,
+    "amount": 966.69,
+    "expected_actions": [
+      "ESCALATE",
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-01"
+    ]
+  },
+  {
+    "transaction_id": "6d31f637367a1d86e29f66c4615196eb",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0001,
+    "amount": 3.73,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "3066e32451499288ec87bb1bd5000ed0",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0005,
+    "amount": 115.88,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "2f1d409bc4b157456a1e564cc46d08a8",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.8392,
+    "amount": 327.19,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "0392f2b60c3d8274b2a184c85b84e47d",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0002,
+    "amount": 6.93,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "674067b8e6f96acb35f8d4efb9fead29",
+    "case_type": "borderline_fp",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.7668,
+    "amount": 678.57,
+    "expected_actions": [
+      "ESCALATE",
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "fdef84e80a8f80843f4a8aa355a2f354",
+    "case_type": "clear_normal",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.0002,
+    "amount": 2.32,
+    "expected_actions": [
+      "APPROVE"
+    ],
+    "expected_policies": [
+      "POL-07"
+    ]
+  },
+  {
+    "transaction_id": "2830c4bbcb7e88bdd2e371df93617b70",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9947,
+    "amount": 871.27,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04"
+    ]
+  },
+  {
+    "transaction_id": "f8e17abb650165df49924b6c03618eab",
+    "case_type": "borderline_fp",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.6161,
+    "amount": 21.45,
+    "expected_actions": [
+      "ESCALATE",
+      "APPROVE"
+    ],
+    "expected_policies": []
+  },
+  {
+    "transaction_id": "c3e7575f32f5388672316383b21f66ed",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.966,
+    "amount": 1258.71,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "4f2318d35dcb545cc3de332959ad586e",
+    "case_type": "borderline_fp",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.5549,
+    "amount": 16.8,
+    "expected_actions": [
+      "ESCALATE",
+      "APPROVE"
+    ],
+    "expected_policies": []
+  },
+  {
+    "transaction_id": "c13728b4adb6f90a1fadacba3a3fd077",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9692,
+    "amount": 1079.81,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "a83b989134d65ef36934830701b83422",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9594,
+    "amount": 866.4,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-02",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "ae0006a6c7d328a5e8f57d7fc0f8a4df",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9879,
+    "amount": 1147.45,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "d765e9c027bbc57569430abb5bdb1f95",
+    "case_type": "clear_fraud",
+    "actual_is_fraud": 1,
+    "ml_fraud_probability": 0.9748,
+    "amount": 840.87,
+    "expected_actions": [
+      "BLOCK_AND_ESCALATE"
+    ],
+    "expected_policies": [
+      "POL-01",
+      "POL-04",
+      "POL-05"
+    ]
+  },
+  {
+    "transaction_id": "a23532172bf88da7a79606789bd79bb1",
+    "case_type": "borderline_fp",
+    "actual_is_fraud": 0,
+    "ml_fraud_probability": 0.6279,
+    "amount": 20.9,
+    "expected_actions": [
+      "ESCALATE",
+      "APPROVE"
+    ],
+    "expected_policies": []
+  }
+]

@@ -1,0 +1,1419 @@
+{
+  "all_strong": {
+    "summary": {
+      "routing_mode": "all_strong",
+      "num_cases": 25,
+      "triage_accuracy_pct": 84.0,
+      "citation_accuracy_pct": 92.0,
+      "avg_latency_sec": 35.22,
+      "avg_cost_usd": 0.019447,
+      "total_cost_usd": 0.486186,
+      "total_guardrail_retries": 2
+    },
+    "cases": [
+      {
+        "transaction_id": "f3446750033314a1acc8adc95528664c",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 22.52,
+          "input_tokens": 3513,
+          "output_tokens": 1635,
+          "total_tokens": 5148,
+          "estimated_api_cost_usd": 0.016085,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "44dda0c8e0ba6e9dd08f11f48b1d82e9",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 18.53,
+          "input_tokens": 3357,
+          "output_tokens": 1328,
+          "total_tokens": 4685,
+          "estimated_api_cost_usd": 0.01387,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "fce161fafdfaec76d6ff5fe8b420305f",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 249.11,
+          "input_tokens": 3956,
+          "output_tokens": 2210,
+          "total_tokens": 6166,
+          "estimated_api_cost_usd": 0.020474,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "c441999e7a6fbb82de09cae66a8e5184",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-02"
+        ],
+        "triage_ok": true,
+        "citation_ok": false,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 36.57,
+          "input_tokens": 4156,
+          "output_tokens": 2982,
+          "total_tokens": 7138,
+          "estimated_api_cost_usd": 0.025734,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4f1fd8538fb4c08d4690ee524ab72bb4",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 18.18,
+          "input_tokens": 3490,
+          "output_tokens": 1572,
+          "total_tokens": 5062,
+          "estimated_api_cost_usd": 0.015645,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b09809baafb08f85624265642ceb0a16",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-04",
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 21.54,
+          "input_tokens": 3590,
+          "output_tokens": 1867,
+          "total_tokens": 5457,
+          "estimated_api_cost_usd": 0.017693,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4261a9182ac0542ce9cb27f04e4cc4fd",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 22.9,
+          "input_tokens": 3885,
+          "output_tokens": 1940,
+          "total_tokens": 5825,
+          "estimated_api_cost_usd": 0.018632,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "d182ee3957af326355d7b802da1ed691",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": false,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 20.38,
+          "input_tokens": 3422,
+          "output_tokens": 1746,
+          "total_tokens": 5168,
+          "estimated_api_cost_usd": 0.01665,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b100093dc57dbd8cb7146a7790e8a91b",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-05",
+          "POL-07"
+        ],
+        "triage_ok": false,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 26.87,
+          "input_tokens": 3996,
+          "output_tokens": 2315,
+          "total_tokens": 6311,
+          "estimated_api_cost_usd": 0.02121,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b808e7b438b394868038a4fdb52bfadd",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-01"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 25.17,
+          "input_tokens": 3466,
+          "output_tokens": 2015,
+          "total_tokens": 5481,
+          "estimated_api_cost_usd": 0.018442,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "6d31f637367a1d86e29f66c4615196eb",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 18.31,
+          "input_tokens": 3752,
+          "output_tokens": 1636,
+          "total_tokens": 5388,
+          "estimated_api_cost_usd": 0.016474,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "3066e32451499288ec87bb1bd5000ed0",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 23.45,
+          "input_tokens": 3619,
+          "output_tokens": 1679,
+          "total_tokens": 5298,
+          "estimated_api_cost_usd": 0.016536,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "2f1d409bc4b157456a1e564cc46d08a8",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 29.59,
+          "input_tokens": 3485,
+          "output_tokens": 2208,
+          "total_tokens": 5693,
+          "estimated_api_cost_usd": 0.019707,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "0392f2b60c3d8274b2a184c85b84e47d",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 25.97,
+          "input_tokens": 3825,
+          "output_tokens": 2209,
+          "total_tokens": 6034,
+          "estimated_api_cost_usd": 0.020258,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "674067b8e6f96acb35f8d4efb9fead29",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": false,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 33.36,
+          "input_tokens": 3425,
+          "output_tokens": 2066,
+          "total_tokens": 5491,
+          "estimated_api_cost_usd": 0.018702,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "fdef84e80a8f80843f4a8aa355a2f354",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-05",
+          "POL-07"
+        ],
+        "triage_ok": false,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 25.51,
+          "input_tokens": 3446,
+          "output_tokens": 1897,
+          "total_tokens": 5343,
+          "estimated_api_cost_usd": 0.017654,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "2830c4bbcb7e88bdd2e371df93617b70",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04"
+        ],
+        "cited_policies": [
+          "POL-01"
+        ],
+        "triage_ok": false,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 23.97,
+          "input_tokens": 3355,
+          "output_tokens": 1905,
+          "total_tokens": 5260,
+          "estimated_api_cost_usd": 0.01756,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "f8e17abb650165df49924b6c03618eab",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 38.59,
+          "input_tokens": 4730,
+          "output_tokens": 3157,
+          "total_tokens": 7887,
+          "estimated_api_cost_usd": 0.027773,
+          "guardrail_passed": true,
+          "guardrail_retries": 1
+        }
+      },
+      {
+        "transaction_id": "c3e7575f32f5388672316383b21f66ed",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 28.04,
+          "input_tokens": 3623,
+          "output_tokens": 2398,
+          "total_tokens": 6021,
+          "estimated_api_cost_usd": 0.021144,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4f2318d35dcb545cc3de332959ad586e",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-07",
+          "POL-04",
+          "POL-03",
+          "POL-05",
+          "POL-01"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 40.74,
+          "input_tokens": 4803,
+          "output_tokens": 3172,
+          "total_tokens": 7975,
+          "estimated_api_cost_usd": 0.027986,
+          "guardrail_passed": true,
+          "guardrail_retries": 1
+        }
+      },
+      {
+        "transaction_id": "c13728b4adb6f90a1fadacba3a3fd077",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 25.2,
+          "input_tokens": 4172,
+          "output_tokens": 2159,
+          "total_tokens": 6331,
+          "estimated_api_cost_usd": 0.020493,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "a83b989134d65ef36934830701b83422",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-02",
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 25.21,
+          "input_tokens": 3647,
+          "output_tokens": 2111,
+          "total_tokens": 5758,
+          "estimated_api_cost_usd": 0.019346,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "ae0006a6c7d328a5e8f57d7fc0f8a4df",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 24.58,
+          "input_tokens": 3621,
+          "output_tokens": 1965,
+          "total_tokens": 5586,
+          "estimated_api_cost_usd": 0.01837,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "d765e9c027bbc57569430abb5bdb1f95",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 27.57,
+          "input_tokens": 3584,
+          "output_tokens": 1983,
+          "total_tokens": 5567,
+          "estimated_api_cost_usd": 0.018426,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "a23532172bf88da7a79606789bd79bb1",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "all_strong",
+          "latency_seconds": 28.55,
+          "input_tokens": 3842,
+          "output_tokens": 2371,
+          "total_tokens": 6213,
+          "estimated_api_cost_usd": 0.021322,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      }
+    ]
+  },
+  "routed": {
+    "summary": {
+      "routing_mode": "routed",
+      "num_cases": 25,
+      "triage_accuracy_pct": 92.0,
+      "citation_accuracy_pct": 96.0,
+      "avg_latency_sec": 21.0,
+      "avg_cost_usd": 0.009181,
+      "total_cost_usd": 0.229536,
+      "total_guardrail_retries": 0
+    },
+    "cases": [
+      {
+        "transaction_id": "f3446750033314a1acc8adc95528664c",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 19.54,
+          "input_tokens": 3489,
+          "output_tokens": 1742,
+          "total_tokens": 5231,
+          "estimated_api_cost_usd": 0.008952,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "44dda0c8e0ba6e9dd08f11f48b1d82e9",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 16.35,
+          "input_tokens": 3706,
+          "output_tokens": 1541,
+          "total_tokens": 5247,
+          "estimated_api_cost_usd": 0.007199,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "fce161fafdfaec76d6ff5fe8b420305f",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 19.6,
+          "input_tokens": 3634,
+          "output_tokens": 1894,
+          "total_tokens": 5528,
+          "estimated_api_cost_usd": 0.009471,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "c441999e7a6fbb82de09cae66a8e5184",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 18.23,
+          "input_tokens": 3674,
+          "output_tokens": 1543,
+          "total_tokens": 5217,
+          "estimated_api_cost_usd": 0.007184,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4f1fd8538fb4c08d4690ee524ab72bb4",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 19.67,
+          "input_tokens": 3652,
+          "output_tokens": 1756,
+          "total_tokens": 5408,
+          "estimated_api_cost_usd": 0.008561,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b09809baafb08f85624265642ceb0a16",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 23.53,
+          "input_tokens": 3722,
+          "output_tokens": 2031,
+          "total_tokens": 5753,
+          "estimated_api_cost_usd": 0.010139,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4261a9182ac0542ce9cb27f04e4cc4fd",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 18.78,
+          "input_tokens": 3577,
+          "output_tokens": 1756,
+          "total_tokens": 5333,
+          "estimated_api_cost_usd": 0.008663,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "d182ee3957af326355d7b802da1ed691",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 16.44,
+          "input_tokens": 3626,
+          "output_tokens": 1547,
+          "total_tokens": 5173,
+          "estimated_api_cost_usd": 0.007446,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b100093dc57dbd8cb7146a7790e8a91b",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-05"
+        ],
+        "triage_ok": false,
+        "citation_ok": false,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 22.88,
+          "input_tokens": 3928,
+          "output_tokens": 2148,
+          "total_tokens": 6076,
+          "estimated_api_cost_usd": 0.010221,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "b808e7b438b394868038a4fdb52bfadd",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-01"
+        ],
+        "cited_policies": [
+          "POL-01"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 20.69,
+          "input_tokens": 3645,
+          "output_tokens": 1807,
+          "total_tokens": 5452,
+          "estimated_api_cost_usd": 0.00892,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "6d31f637367a1d86e29f66c4615196eb",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 16.36,
+          "input_tokens": 3631,
+          "output_tokens": 1562,
+          "total_tokens": 5193,
+          "estimated_api_cost_usd": 0.007475,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "3066e32451499288ec87bb1bd5000ed0",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 17.47,
+          "input_tokens": 3787,
+          "output_tokens": 1649,
+          "total_tokens": 5436,
+          "estimated_api_cost_usd": 0.007589,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "2f1d409bc4b157456a1e564cc46d08a8",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 21.32,
+          "input_tokens": 3685,
+          "output_tokens": 1969,
+          "total_tokens": 5654,
+          "estimated_api_cost_usd": 0.00999,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "0392f2b60c3d8274b2a184c85b84e47d",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 18.04,
+          "input_tokens": 3593,
+          "output_tokens": 1616,
+          "total_tokens": 5209,
+          "estimated_api_cost_usd": 0.007829,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "674067b8e6f96acb35f8d4efb9fead29",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 21.92,
+          "input_tokens": 3745,
+          "output_tokens": 1900,
+          "total_tokens": 5645,
+          "estimated_api_cost_usd": 0.009197,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "fdef84e80a8f80843f4a8aa355a2f354",
+        "case_type": "clear_normal",
+        "expected_actions": [
+          "APPROVE"
+        ],
+        "predicted_action": "APPROVE",
+        "expected_policies": [
+          "POL-07"
+        ],
+        "cited_policies": [
+          "POL-07",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 19.43,
+          "input_tokens": 3722,
+          "output_tokens": 1745,
+          "total_tokens": 5467,
+          "estimated_api_cost_usd": 0.008238,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "2830c4bbcb7e88bdd2e371df93617b70",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04"
+        ],
+        "cited_policies": [
+          "POL-01"
+        ],
+        "triage_ok": false,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 23.88,
+          "input_tokens": 3621,
+          "output_tokens": 1936,
+          "total_tokens": 5557,
+          "estimated_api_cost_usd": 0.009987,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "f8e17abb650165df49924b6c03618eab",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-07",
+          "POL-09",
+          "POL-05",
+          "POL-03"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 29.7,
+          "input_tokens": 3920,
+          "output_tokens": 2525,
+          "total_tokens": 6445,
+          "estimated_api_cost_usd": 0.012418,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "c3e7575f32f5388672316383b21f66ed",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 27.87,
+          "input_tokens": 4096,
+          "output_tokens": 2645,
+          "total_tokens": 6741,
+          "estimated_api_cost_usd": 0.012463,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "4f2318d35dcb545cc3de332959ad586e",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-07"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 21.55,
+          "input_tokens": 3713,
+          "output_tokens": 1972,
+          "total_tokens": 5685,
+          "estimated_api_cost_usd": 0.009676,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "c13728b4adb6f90a1fadacba3a3fd077",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 22.98,
+          "input_tokens": 3895,
+          "output_tokens": 2023,
+          "total_tokens": 5918,
+          "estimated_api_cost_usd": 0.009593,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "a83b989134d65ef36934830701b83422",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-02",
+          "POL-04"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 19.85,
+          "input_tokens": 3729,
+          "output_tokens": 1805,
+          "total_tokens": 5534,
+          "estimated_api_cost_usd": 0.008804,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "ae0006a6c7d328a5e8f57d7fc0f8a4df",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-05"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 18.69,
+          "input_tokens": 3702,
+          "output_tokens": 1806,
+          "total_tokens": 5508,
+          "estimated_api_cost_usd": 0.008812,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "d765e9c027bbc57569430abb5bdb1f95",
+        "case_type": "clear_fraud",
+        "expected_actions": [
+          "BLOCK_AND_ESCALATE"
+        ],
+        "predicted_action": "BLOCK_AND_ESCALATE",
+        "expected_policies": [
+          "POL-01",
+          "POL-04",
+          "POL-05"
+        ],
+        "cited_policies": [
+          "POL-01",
+          "POL-04"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 27.56,
+          "input_tokens": 4119,
+          "output_tokens": 2362,
+          "total_tokens": 6481,
+          "estimated_api_cost_usd": 0.01095,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      },
+      {
+        "transaction_id": "a23532172bf88da7a79606789bd79bb1",
+        "case_type": "borderline_fp",
+        "expected_actions": [
+          "ESCALATE",
+          "APPROVE"
+        ],
+        "predicted_action": "ESCALATE",
+        "expected_policies": [],
+        "cited_policies": [
+          "POL-03"
+        ],
+        "triage_ok": true,
+        "citation_ok": true,
+        "metrics": {
+          "routing_mode": "routed",
+          "latency_seconds": 22.58,
+          "input_tokens": 3619,
+          "output_tokens": 1916,
+          "total_tokens": 5535,
+          "estimated_api_cost_usd": 0.009759,
+          "guardrail_passed": true,
+          "guardrail_retries": 0
+        }
+      }
+    ]
+  },
+  "cost_savings_pct": 52.8
+}
