@@ -68,14 +68,18 @@ flowchart TD
 
 ---
 
-## Evaluation Benchmarks *(To Be Updated on Day 5)*
+## Evaluation Benchmarks
 
-Tested on **30 labeled transactions** (clear fraud, borderline alerts, and false positives) from the Sparkov Credit Card Fraud dataset:
+Tested on **25 unseen future transactions** (`10` clear fraud, `10` clear normal, and `5` borderline ML false positives from the last 20% time-split of the Sparkov dataset):
 
 | Model Configuration | Triage Accuracy | Policy Citation Accuracy | Avg Latency | Avg Cost / Case |
 | :--- | :---: | :---: | :---: | :---: |
-| **All-Strong Qwen** *(Baseline)* | _TBD_% | _TBD_% | _TBD_ s | \$_TBD_ |
-| **Routed Qwen** *(Fast + Strong)* | _TBD_% | _TBD_% | _TBD_ s | \$_TBD_ |
+| **All-Strong Qwen** *(`qwen4-max` baseline)* | 84.0% | 92.0% | 35.22 s | \$0.01945 |
+| **Routed Qwen** *(`qwen4-35b-a3b` + `qwen4-max`)* | **92.0%** | **96.0%** | **21.00 s** | **\$0.00918** |
+
+- **52.8% API cost reduction** per investigation with tiered Qwen model routing.
+- **40.4% faster** average investigation latency (`21.00 s` vs. `35.22 s`).
+- **5/5 (100%)** on borderline ML false positives (preventing unnecessary card blocks).
 
 ---
 
@@ -100,17 +104,18 @@ pip install -r requirements.txt
 ```
 
 ### 2. Configure Qwen API
-Copy `.env.example` to `.env` and add your Qwen API key (OpenAI-compatible endpoint via Alibaba Cloud DashScope or OpenRouter):
+Copy `.env.example` to `.env` and add your Alibaba Cloud DashScope API key:
 ```env
-OPENAI_API_KEY=your_qwen_api_key
-OPENAI_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-QWEN_FAST_MODEL=qwen-turbo
-QWEN_STRONG_MODEL=qwen-plus
+DASHSCOPE_API_KEY=your_dashscope_api_key_here
+DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+QWEN_FAST_MODEL=qwen4-35b-a3b
+QWEN_STRONG_MODEL=qwen4-max
 ```
 
 ### 3. Build Database & Train the Fraud Model
+Place Sparkov `fraudTrain.csv` in `data/raw/fraudTrain.csv`, then run:
 ```bash
-python ml/train_model.py
+python -m ml.train_model
 ```
 
 ### 4. Launch the Analyst Dashboard
@@ -120,7 +125,8 @@ streamlit run app.py
 
 ### 5. Run the Evaluation Benchmark
 ```bash
-python eval/run_eval.py
+python -m eval.build_test_cases
+python -m eval.run_eval
 ```
 
 ---
@@ -130,18 +136,21 @@ python eval/run_eval.py
 ```text
 ├── data/
 │   ├── transactions.duckdb        # Sparkov credit card transactions slice
-│   └── policies/                  # Fraud & AML compliance rules (Markdown)
+│   └── policies/                  # 10 Fraud & AML compliance rules (POL-01 to POL-10)
 ├── ml/
-│   ├── train_model.py             # LightGBM training + evaluation
-│   └── scorer.py                  # Fraud probability + top SHAP drivers
+│   ├── features.py                # Shared ML feature engineering (FeatureBuilder)
+│   ├── train_model.py             # Time-split LightGBM training + evaluation
+│   └── scorer.py                  # Fraud probability + top 3 SHAP drivers
 ├── agents/
 │   ├── tools.py                   # Read-only DuckDB SQL tools & ChromaDB RAG
-│   ├── schemas.py                 # Pydantic CaseReport schema
+│   ├── schemas.py                 # Pydantic CaseReport & RunMetrics schemas
 │   └── graph.py                   # LangGraph workflow, model routing & guardrails
 ├── eval/
-│   ├── test_cases.json            # Labeled evaluation suite
-│   └── run_eval.py                # Accuracy, latency & cost benchmark script
-├── app.py                         # Streamlit fraud analyst dashboard
+│   ├── build_test_cases.py        # Curates 25 unseen test cases from DuckDB
+│   ├── test_cases.json            # 25 labeled evaluation transactions
+│   ├── run_eval.py                # Accuracy, latency & cost benchmark script
+│   └── benchmark_results.json     # Saved 25-case benchmark comparison results
+├── app.py                         # Interactive Streamlit fraud analyst dashboard
 ├── .env.example
 ├── requirements.txt
 └── plan.md                        # 7-day build roadmap

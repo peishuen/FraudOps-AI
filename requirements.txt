@@ -18,3 +18,6 @@ python-dotenv
 pydantic
 langchain-openai
 langgraph
+
+# Interactive analyst dashboard
+streamlit

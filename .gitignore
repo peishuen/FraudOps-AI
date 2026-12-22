@@ -2,6 +2,7 @@
 data/raw/
 data/transactions.duckdb
 data/chroma_db/
+data/audit_log.json
 
 # Trained model binaries
 ml/artifacts/
