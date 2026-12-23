@@ -154,7 +154,6 @@ python -m eval.run_eval
 ├── api.py                         # FastAPI backend + SSE live agent streaming
 ├── static/
 │   └── index.html                 # Tailwind CSS + Chart.js fintech dashboard
-├── Dockerfile                     # 1-container deployment (Hugging Face Spaces / Railway)
 ├── .env.example
 ├── requirements.txt
 └── plan.md                        # 7-day build roadmap

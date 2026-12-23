@@ -1,4 +1,4 @@
-# Large raw dataset and local runtime caches (transactions.duckdb and fraud_model.joblib are kept for Cloud Run builds)
+# Large raw dataset and local runtime caches
 data/raw/
 data/chroma_db/
 data/audit_log.json
