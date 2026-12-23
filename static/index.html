@@ -61,10 +61,10 @@
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Alert Category</label>
           <select id="categoryFilter"
             class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">All Alerts</option>
-            <option value="clear_fraud">Clear Fraud</option>
-            <option value="borderline_fp">Borderline</option>
-            <option value="clear_normal">Clear Normal</option>
+            <option value="all">⚪ All Alerts</option>
+            <option value="clear_fraud">🔴 Clear Fraud</option>
+            <option value="borderline_fp">🟡 Borderline</option>
+            <option value="clear_normal">🟢 Clear Normal</option>
           </select>
         </div>
 
@@ -383,12 +383,12 @@
       const select = document.getElementById("txnSelect");
       document.getElementById("txnCount").textContent = filtered.length;
 
-      const labelMap = { clear_fraud: "[FRAUD]", borderline_fp: "[BORDERLINE]", clear_normal: "[NORMAL]" };
+      const labelMap = { clear_fraud: "🔴 Fraud", borderline_fp: "🟡 Borderline", clear_normal: "🟢 Normal" };
       select.innerHTML = filtered.map(c => {
-        const badge = labelMap[c.case_type] || "[ALERT]";
+        const badge = labelMap[c.case_type] || "⚪ Alert";
         const amt = Number(c.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const prob = Math.round((c.ml_fraud_probability || 0) * 100);
-        return `<option value="${c.transaction_id}">${badge} $${amt} | ML ${prob}% | ${c.transaction_id.slice(0, 8)}...</option>`;
+        return `<option value="${c.transaction_id}">${badge} | $${amt} | ML ${prob}% | ${c.transaction_id.slice(0, 8)}...</option>`;
       }).join("");
 
       if (filtered.length > 0) {
