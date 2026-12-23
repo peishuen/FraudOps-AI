@@ -1,11 +1,7 @@
-# Data files and local databases
+# Large raw dataset and local runtime caches (transactions.duckdb and fraud_model.joblib are kept for Cloud Run builds)
 data/raw/
-data/transactions.duckdb
 data/chroma_db/
 data/audit_log.json
-
-# Trained model binaries
-ml/artifacts/
 
 # Python cache and environments
 __pycache__/
