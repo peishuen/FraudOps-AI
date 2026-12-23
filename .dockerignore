@@ -1,0 +1,10 @@
+# Exclude large raw CSV, secrets, and local caches from Cloud Run Docker builds
+.git/
+.env
+.vscode/
+__pycache__/
+**/__pycache__/
+*.pyc
+data/raw/
+data/chroma_db/
+data/audit_log.json

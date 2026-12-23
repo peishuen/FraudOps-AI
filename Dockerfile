@@ -2,14 +2,18 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install Python dependencies first for better Docker layer caching
+# Install Python dependencies first for clean Docker layer caching
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy project code and policies
+# Pre-download the local BGE embedding model so Cloud Run cold starts are fast
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"
+
+# Copy project code, policies, DuckDB database, and trained LightGBM model
 COPY . .
 
-# Hugging Face Spaces uses port 7860 by default
-EXPOSE 7860
+# Google Cloud Run injects PORT (default 8080)
+ENV PORT=8080
+EXPOSE 8080
 
-CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn api:app --host 0.0.0.0 --port ${PORT:-8080}"]
