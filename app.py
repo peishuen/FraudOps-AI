@@ -32,7 +32,7 @@ except ImportError:
 
 def main():
     '''Start the FastAPI server on the port expected by Hugging Face Spaces.'''
-    port = int(os.getenv("PORT", "7860"))
+    port = int(os.getenv("GRADIO_SERVER_PORT", os.getenv("PORT", "7860")))
     uvicorn.run(app, host="0.0.0.0", port=port)
 
 
