@@ -31,8 +31,13 @@
     <!-- Header -->
     <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-xl">🛡️</span>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">FraudOps AI Copilot</h1>
         </div>
         <p class="text-sm text-slate-400 mt-1.5">
@@ -56,10 +61,10 @@
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Alert Category</label>
           <select id="categoryFilter"
             class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">⚪ All Alerts</option>
-            <option value="clear_fraud">🔴 Clear Fraud</option>
-            <option value="borderline_fp">🟡 Borderline</option>
-            <option value="clear_normal">🟢 Clear Normal</option>
+            <option value="all">All Alerts</option>
+            <option value="clear_fraud">Clear Fraud</option>
+            <option value="borderline_fp">Borderline</option>
+            <option value="clear_normal">Clear Normal</option>
           </select>
         </div>
 
@@ -86,7 +91,11 @@
         <div class="md:col-span-2">
           <button id="investigateBtn" onclick="runInvestigation()"
             class="w-full h-[42px] inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-950/50 transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">
-            <span>🔍 Investigate</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/>
+            </svg>
+            <span>Investigate</span>
           </button>
         </div>
       </div>
@@ -204,32 +213,56 @@
       <!-- 1-Click Analyst Sign-Off Bar -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button id="confirmBtn" onclick="submitAudit(false)"
-          class="py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-semibold transition">
-          ✅ Confirm AI Decision
+          class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9 11 3 3L22 4"/>
+          </svg>
+          <span>Confirm AI Decision</span>
         </button>
         <button id="overrideBtn" onclick="submitAudit(true)"
-          class="py-2.5 px-4 rounded-xl bg-amber-600/15 hover:bg-amber-600/25 border border-amber-500/40 text-amber-300 text-sm font-semibold transition">
-          ↩️ Override Decision
+          class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-600/15 hover:bg-amber-600/25 border border-amber-500/40 text-amber-300 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5"/>
+          </svg>
+          <span id="overrideBtnText">Override Decision</span>
         </button>
         <button onclick="downloadReport()"
-          class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition">
-          ⬇️ Download JSON Report
+          class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15V3"/>
+          </svg>
+          <span>Download JSON Report</span>
         </button>
       </div>
 
       <!-- Consistent Tab Bar -->
       <div class="border-b border-slate-800 flex items-center gap-6">
         <button id="tabBtn-decision" onclick="switchTab('decision')"
-          class="tab-btn pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition">
-          📋 Decision & SAR
+          class="tab-btn inline-flex items-center gap-2 pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+          <span>Decision & SAR</span>
         </button>
         <button id="tabBtn-reasoning" onclick="switchTab('reasoning')"
-          class="tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
-          🔎 Agent Reasoning
+          class="tab-btn inline-flex items-center gap-2 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/>
+          </svg>
+          <span>Agent Reasoning</span>
         </button>
         <button id="tabBtn-benchmark" onclick="switchTab('benchmark')"
-          class="tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
-          📊 Benchmark & Log
+          class="tab-btn inline-flex items-center gap-2 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          <span>Benchmark & Log</span>
         </button>
       </div>
 
@@ -309,12 +342,15 @@
 
     <!-- Initial Helper Prompt (Hidden after first investigation) -->
     <div id="emptyPrompt" class="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-400">
-      Click <strong class="text-white">🔍 Investigate</strong> in the top bar above to run the live Qwen multi-agent team.
+      Click <strong class="text-white">Investigate</strong> in the top bar above to run the live Qwen multi-agent team.
     </div>
 
   </div>
 
   <script>
+    const SEARCH_ICON = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35"/></svg>`;
+    const SPINNER_ICON = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"/></svg>`;
+
     let allCases = [];
     let benchmarkData = null;
     let auditLog = [];
@@ -347,12 +383,12 @@
       const select = document.getElementById("txnSelect");
       document.getElementById("txnCount").textContent = filtered.length;
 
-      const dotMap = { clear_fraud: "🔴 Fraud", borderline_fp: "🟡 Borderline", clear_normal: "🟢 Normal" };
+      const labelMap = { clear_fraud: "[FRAUD]", borderline_fp: "[BORDERLINE]", clear_normal: "[NORMAL]" };
       select.innerHTML = filtered.map(c => {
-        const badge = dotMap[c.case_type] || "⚪ Alert";
+        const badge = labelMap[c.case_type] || "[ALERT]";
         const amt = Number(c.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const prob = Math.round((c.ml_fraud_probability || 0) * 100);
-        return `<option value="${c.transaction_id}">${badge} | $${amt} | ML ${prob}% | ${c.transaction_id.slice(0, 8)}...</option>`;
+        return `<option value="${c.transaction_id}">${badge} $${amt} | ML ${prob}% | ${c.transaction_id.slice(0, 8)}...</option>`;
       }).join("");
 
       if (filtered.length > 0) {
@@ -456,7 +492,7 @@
 
       const btn = document.getElementById("investigateBtn");
       btn.disabled = true;
-      btn.innerHTML = "<span>⏳ Running...</span>";
+      btn.innerHTML = `${SPINNER_ICON}<span>Running...</span>`;
 
       activeStream = new EventSource(`/api/investigate/${encodeURIComponent(transId)}?routing_mode=${mode}`);
       activeStream.onmessage = (e) => {
@@ -471,7 +507,7 @@
         } else if (msg.event === "complete") {
           activeStream.close();
           btn.disabled = false;
-          btn.innerHTML = "<span>🔍 Investigate</span>";
+          btn.innerHTML = `${SEARCH_ICON}<span>Investigate</span>`;
           document.getElementById("pipelineStatus").textContent = `Completed in ${msg.metrics.latency_seconds}s`;
           document.getElementById("pipelineStatus").className = "text-xs font-semibold text-emerald-400";
           currentResult = msg;
@@ -483,7 +519,7 @@
       activeStream.onerror = () => {
         activeStream.close();
         btn.disabled = false;
-        btn.innerHTML = "<span>🔍 Investigate</span>";
+        btn.innerHTML = `${SEARCH_ICON}<span>Investigate</span>`;
         document.getElementById("pipelineStatus").textContent = "Error running investigation";
         document.getElementById("pipelineStatus").className = "text-xs font-semibold text-rose-400";
       };
@@ -517,7 +553,7 @@
       document.getElementById("metricGuardrail").textContent = m.guardrail_passed ? "Passed" : "Failed";
 
       const overrideTarget = action !== "APPROVE" ? "APPROVE" : "ESCALATE";
-      document.getElementById("overrideBtn").textContent = `↩️ Override to ${overrideTarget}`;
+      document.getElementById("overrideBtnText").textContent = `Override to ${overrideTarget}`;
 
       document.getElementById("keyFindingsList").innerHTML = report.key_evidence
         .slice(0, 6)
@@ -607,11 +643,11 @@
     function switchTab(tabName) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.querySelectorAll(".tab-btn").forEach(b => {
-        b.className = "tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition";
+        b.className = "tab-btn inline-flex items-center gap-2 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition";
       });
       document.getElementById(`tab-${tabName}`).classList.remove("hidden");
       document.getElementById(`tabBtn-${tabName}`).className =
-        "tab-btn pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition";
+        "tab-btn inline-flex items-center gap-2 pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition";
     }
 
     function jumpToAuditLog() {
