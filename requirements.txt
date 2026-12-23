@@ -19,5 +19,6 @@ pydantic
 langchain-openai
 langgraph
 
-# Interactive analyst dashboard
-streamlit
+# Interactive web dashboard and API
+fastapi
+uvicorn

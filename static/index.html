@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FraudOps AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .prose-dark h1, .prose-dark h2, .prose-dark h3, .prose-dark h4 {
+      font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin-top: 0.9rem; margin-bottom: 0.4rem;
+    }
+    .prose-dark p { margin-bottom: 0.6rem; color: #cbd5e1; line-height: 1.65; }
+    .prose-dark ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.6rem; color: #cbd5e1; }
+    .prose-dark li { margin-bottom: 0.3rem; line-height: 1.55; }
+    .prose-dark strong { color: #f8fafc; font-weight: 600; }
+    .prose-dark table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.85rem; }
+    .prose-dark th, .prose-dark td {
+      border: 1px solid #334155; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top;
+    }
+    .prose-dark th { background: #1e293b; color: #f8fafc; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+
+  <!-- Main Centered Container -->
+  <div class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-xl">🛡️</span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">FraudOps AI Copilot</h1>
+        </div>
+        <p class="text-sm text-slate-400 mt-1.5">
+          Hybrid LightGBM + SHAP Risk Scoring with Cost-Optimized Qwen Multi-Agent Triage
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="reviewedBadge" onclick="jumpToAuditLog()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-300 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Reviewed: <strong id="reviewedCount" class="text-white">0</strong> cases</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Single-Row Control Bar -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg shadow-black/20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <!-- Alert Category -->
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Alert Category</label>
+          <select id="categoryFilter"
+            class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">⚪ All Alerts</option>
+            <option value="clear_fraud">🔴 Clear Fraud</option>
+            <option value="borderline_fp">🟡 Borderline</option>
+            <option value="clear_normal">🟢 Clear Normal</option>
+          </select>
+        </div>
+
+        <!-- Transaction Picker -->
+        <div class="md:col-span-5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Transaction (<span id="txnCount">0</span>)
+          </label>
+          <select id="txnSelect"
+            class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </select>
+        </div>
+
+        <!-- Smart Routing Toggle -->
+        <div class="md:col-span-2 flex items-center justify-start md:justify-center h-[42px]">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="routingToggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-6 bg-slate-700 rounded-full peer peer-checked:bg-indigo-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+            <span class="text-sm font-medium text-slate-200 whitespace-nowrap">Smart Routing</span>
+          </label>
+        </div>
+
+        <!-- Investigate Button -->
+        <div class="md:col-span-2">
+          <button id="investigateBtn" onclick="runInvestigation()"
+            class="w-full h-[42px] inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-950/50 transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">
+            <span>🔍 Investigate</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Equal KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-medium text-slate-400">Amount</p>
+        <p id="kpiAmount" class="text-2xl font-bold text-white mt-1.5">--</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-medium text-slate-400">ML Fraud Risk</p>
+        <p id="kpiRisk" class="text-2xl font-bold text-white mt-1.5">--</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-medium text-slate-400">Category</p>
+        <p id="kpiCategory" class="text-2xl font-bold text-white mt-1.5 truncate">--</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-medium text-slate-400">Time</p>
+        <p id="kpiTime" class="text-2xl font-bold text-white mt-1.5">--</p>
+        <p id="kpiDate" class="text-xs text-slate-400 mt-0.5">--</p>
+      </div>
+    </section>
+
+    <!-- 2 Equal Chart Cards -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-bold text-white">Why ML Flagged It (Top 3 SHAP Drivers)</h2>
+          <span class="text-xs text-slate-400">Impact score</span>
+        </div>
+        <div class="h-52">
+          <canvas id="shapChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-bold text-white">Spending vs. Cardholder History</h2>
+          <span id="spendRatioBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">--</span>
+        </div>
+        <div class="h-52">
+          <canvas id="spendChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 5-Step Agent Progress Pipeline -->
+    <section id="pipelineSection" class="hidden bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold text-white">Live Multi-Agent Pipeline</h2>
+        <span id="pipelineStatus" class="text-xs font-medium text-indigo-400">Running...</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div id="step-ml_scorer" class="step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-300">1. ML Scorer</div>
+          <div class="step-detail text-slate-500 mt-1">Waiting...</div>
+        </div>
+        <div id="step-investigator" class="step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-300">2. Investigator SQL</div>
+          <div class="step-detail text-slate-500 mt-1">Waiting...</div>
+        </div>
+        <div id="step-policy_checker" class="step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-300">3. Policy RAG</div>
+          <div class="step-detail text-slate-500 mt-1">Waiting...</div>
+        </div>
+        <div id="step-decision_maker" class="step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-300">4. Decision Agent</div>
+          <div class="step-detail text-slate-500 mt-1">Waiting...</div>
+        </div>
+        <div id="step-guardrail" class="step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-300">5. Guardrail</div>
+          <div class="step-detail text-slate-500 mt-1">Waiting...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verdict & 3 Tabs Section -->
+    <section id="verdictSection" class="hidden space-y-5">
+
+      <!-- Color-Coded Verdict Banner -->
+      <div id="verdictBanner" class="rounded-2xl p-5 border">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider opacity-80">Recommended Action</span>
+              <span id="verdictConfidence" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black/25">HIGH</span>
+            </div>
+            <h2 id="verdictAction" class="text-2xl font-bold mt-1">--</h2>
+            <div id="verdictPolicies" class="flex items-center gap-2 flex-wrap mt-2.5"></div>
+          </div>
+          <div class="flex items-center gap-5 text-xs bg-black/20 rounded-xl px-4 py-3">
+            <div>
+              <div class="opacity-70">Latency</div>
+              <div id="metricLatency" class="text-sm font-bold mt-0.5">--</div>
+            </div>
+            <div>
+              <div class="opacity-70">Tokens</div>
+              <div id="metricTokens" class="text-sm font-bold mt-0.5">--</div>
+            </div>
+            <div>
+              <div class="opacity-70">Est. Cost</div>
+              <div id="metricCost" class="text-sm font-bold mt-0.5">--</div>
+            </div>
+            <div>
+              <div class="opacity-70">Guardrail</div>
+              <div id="metricGuardrail" class="text-sm font-bold mt-0.5">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Click Analyst Sign-Off Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="confirmBtn" onclick="submitAudit(false)"
+          class="py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-semibold transition">
+          ✅ Confirm AI Decision
+        </button>
+        <button id="overrideBtn" onclick="submitAudit(true)"
+          class="py-2.5 px-4 rounded-xl bg-amber-600/15 hover:bg-amber-600/25 border border-amber-500/40 text-amber-300 text-sm font-semibold transition">
+          ↩️ Override Decision
+        </button>
+        <button onclick="downloadReport()"
+          class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition">
+          ⬇️ Download JSON Report
+        </button>
+      </div>
+
+      <!-- Consistent Tab Bar -->
+      <div class="border-b border-slate-800 flex items-center gap-6">
+        <button id="tabBtn-decision" onclick="switchTab('decision')"
+          class="tab-btn pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition">
+          📋 Decision & SAR
+        </button>
+        <button id="tabBtn-reasoning" onclick="switchTab('reasoning')"
+          class="tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          🔎 Agent Reasoning
+        </button>
+        <button id="tabBtn-benchmark" onclick="switchTab('benchmark')"
+          class="tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          📊 Benchmark & Log
+        </button>
+      </div>
+
+      <!-- Tab 1: Decision & SAR -->
+      <div id="tab-decision" class="tab-panel space-y-5">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">Key Findings</h3>
+          <ul id="keyFindingsList" class="space-y-2 text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">SAR Compliance Draft</h3>
+          <p id="sarSummaryText" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Agent Reasoning -->
+      <div id="tab-reasoning" class="tab-panel hidden space-y-5">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">Investigator Agent (DuckDB SQL)</h3>
+          <div id="investigatorSummary" class="prose-dark text-sm"></div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">Policy Agent (ChromaDB RAG)</h3>
+          <div id="policySummary" class="prose-dark text-sm overflow-x-auto"></div>
+        </div>
+        <details class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+          <summary class="text-sm font-bold text-slate-300 cursor-pointer">View Raw SQL Numbers</summary>
+          <pre id="rawSqlJson" class="mt-4 p-4 rounded-xl bg-slate-950 text-xs text-slate-300 overflow-x-auto"></pre>
+        </details>
+      </div>
+
+      <!-- Tab 3: Benchmark & Log -->
+      <div id="tab-benchmark" class="tab-panel hidden space-y-5">
+        <div id="flashBanner" class="hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium"></div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white mb-4">Session Analyst Audit Log</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
+                  <th class="pb-3 pr-4">Time</th>
+                  <th class="pb-3 pr-4">Transaction</th>
+                  <th class="pb-3 pr-4">AI Verdict</th>
+                  <th class="pb-3 pr-4">Analyst Final</th>
+                  <th class="pb-3 pr-4">Policies</th>
+                  <th class="pb-3">Cost ($)</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+            </table>
+          </div>
+          <p id="auditEmptyMsg" class="text-sm text-slate-500 mt-2">No decisions confirmed yet. Click Confirm or Override above to log a case.</p>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+          <h3 id="benchTitle" class="text-base font-bold text-white mb-4">Day 5 Routing Benchmark</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
+                  <th class="pb-3 pr-4">Mode</th>
+                  <th class="pb-3 pr-4">Triage Accuracy</th>
+                  <th class="pb-3 pr-4">Citations</th>
+                  <th class="pb-3 pr-4">Avg Latency</th>
+                  <th class="pb-3">Avg Cost / Case</th>
+                </tr>
+              </thead>
+              <tbody id="benchTableBody" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+            </table>
+          </div>
+          <p id="benchSavingsText" class="text-xs text-emerald-400 font-medium mt-3"></p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Initial Helper Prompt (Hidden after first investigation) -->
+    <div id="emptyPrompt" class="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-400">
+      Click <strong class="text-white">🔍 Investigate</strong> in the top bar above to run the live Qwen multi-agent team.
+    </div>
+
+  </div>
+
+  <script>
+    let allCases = [];
+    let benchmarkData = null;
+    let auditLog = [];
+    let currentResult = null;
+    let shapChart = null;
+    let spendChart = null;
+    let activeStream = null;
+
+    async function init() {
+      const res = await fetch("/api/bootstrap");
+      const data = await res.json();
+      allCases = data.cases || [];
+      benchmarkData = data.benchmark;
+      auditLog = data.audit_log || [];
+
+      renderAuditLog();
+      renderBenchmark();
+      populateTransactions();
+
+      document.getElementById("categoryFilter").addEventListener("change", populateTransactions);
+      document.getElementById("txnSelect").addEventListener("change", () => {
+        const tid = document.getElementById("txnSelect").value;
+        if (tid) loadPreview(tid);
+      });
+    }
+
+    function populateTransactions() {
+      const filter = document.getElementById("categoryFilter").value;
+      const filtered = allCases.filter(c => filter === "all" || c.case_type === filter);
+      const select = document.getElementById("txnSelect");
+      document.getElementById("txnCount").textContent = filtered.length;
+
+      const dotMap = { clear_fraud: "🔴 Fraud", borderline_fp: "🟡 Borderline", clear_normal: "🟢 Normal" };
+      select.innerHTML = filtered.map(c => {
+        const badge = dotMap[c.case_type] || "⚪ Alert";
+        const amt = Number(c.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const prob = Math.round((c.ml_fraud_probability || 0) * 100);
+        return `<option value="${c.transaction_id}">${badge} | $${amt} | ML ${prob}% | ${c.transaction_id.slice(0, 8)}...</option>`;
+      }).join("");
+
+      if (filtered.length > 0) {
+        loadPreview(filtered[0].transaction_id);
+      }
+    }
+
+    async function loadPreview(transId) {
+      const res = await fetch(`/api/preview/${encodeURIComponent(transId)}`);
+      const data = await res.json();
+      const ml = data.ml_result;
+      const sp = data.spending;
+
+      document.getElementById("kpiAmount").textContent = "$" + Number(ml.amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const riskPct = (ml.fraud_probability * 100).toFixed(1) + "%";
+      const riskEl = document.getElementById("kpiRisk");
+      riskEl.textContent = riskPct;
+      riskEl.className = "text-2xl font-bold mt-1.5 " + (ml.fraud_probability >= 0.7 ? "text-rose-400" : ml.fraud_probability >= 0.35 ? "text-amber-400" : "text-emerald-400");
+
+      document.getElementById("kpiCategory").textContent = ml.category.replace(/_/g, " ").replace(/\b\w/g, l => l.toUpperCase());
+
+      const dt = new Date(ml.trans_time.replace(" ", "T"));
+      document.getElementById("kpiTime").textContent = dt.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("kpiDate").textContent = ml.trans_time.slice(0, 10);
+
+      const ratio = sp.amount_to_avg_ratio;
+      document.getElementById("spendRatioBadge").textContent = ratio !== null ? `${ratio}x normal` : "No prior history";
+
+      renderCharts(ml.top_risk_factors, sp);
+    }
+
+    function renderCharts(factors, sp) {
+      const shapCtx = document.getElementById("shapChart").getContext("2d");
+      if (shapChart) shapChart.destroy();
+      shapChart = new Chart(shapCtx, {
+        type: "bar",
+        data: {
+          labels: factors.map(f => f.feature),
+          datasets: [{
+            data: factors.map(f => f.shap_impact),
+            backgroundColor: factors.map(f => f.shap_impact >= 0 ? "rgba(244, 63, 94, 0.75)" : "rgba(16, 185, 129, 0.75)"),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } },
+            y: { grid: { display: false }, ticks: { color: "#e2e8f0", font: { weight: "600" } } }
+          }
+        }
+      });
+
+      const spendCtx = document.getElementById("spendChart").getContext("2d");
+      if (spendChart) spendChart.destroy();
+      spendChart = new Chart(spendCtx, {
+        type: "bar",
+        data: {
+          labels: ["User Avg", "User Max", "This Txn"],
+          datasets: [{
+            data: [sp.user_avg_amount, sp.user_max_amount, sp.current_amount],
+            backgroundColor: ["rgba(100, 116, 139, 0.75)", "rgba(99, 102, 241, 0.75)", "rgba(244, 63, 94, 0.8)"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: "#e2e8f0", font: { weight: "600" } } },
+            y: { grid: { color: "#1e293b" }, ticks: { color: "#94a3b8", callback: v => "$" + v } }
+          }
+        }
+      });
+    }
+
+    function resetPipelineUI() {
+      document.getElementById("pipelineSection").classList.remove("hidden");
+      document.getElementById("pipelineStatus").textContent = "Running...";
+      document.getElementById("pipelineStatus").className = "text-xs font-medium text-indigo-400";
+      document.querySelectorAll(".step-card").forEach(el => {
+        el.className = "step-card p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs";
+        el.querySelector(".step-detail").textContent = "Waiting...";
+        el.querySelector(".step-detail").className = "step-detail text-slate-500 mt-1";
+      });
+    }
+
+    function runInvestigation() {
+      const transId = document.getElementById("txnSelect").value;
+      const mode = document.getElementById("routingToggle").checked ? "routed" : "all_strong";
+      if (!transId) return;
+
+      if (activeStream) activeStream.close();
+      resetPipelineUI();
+      document.getElementById("emptyPrompt").classList.add("hidden");
+
+      const btn = document.getElementById("investigateBtn");
+      btn.disabled = true;
+      btn.innerHTML = "<span>⏳ Running...</span>";
+
+      activeStream = new EventSource(`/api/investigate/${encodeURIComponent(transId)}?routing_mode=${mode}`);
+      activeStream.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.event === "step") {
+          const card = document.getElementById(`step-${msg.node}`);
+          if (card) {
+            card.className = "step-card p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-xs";
+            card.querySelector(".step-detail").textContent = msg.detail;
+            card.querySelector(".step-detail").className = "step-detail text-emerald-300 mt-1";
+          }
+        } else if (msg.event === "complete") {
+          activeStream.close();
+          btn.disabled = false;
+          btn.innerHTML = "<span>🔍 Investigate</span>";
+          document.getElementById("pipelineStatus").textContent = `Completed in ${msg.metrics.latency_seconds}s`;
+          document.getElementById("pipelineStatus").className = "text-xs font-semibold text-emerald-400";
+          currentResult = msg;
+          renderVerdict(msg);
+          switchTab("decision");
+        }
+      };
+
+      activeStream.onerror = () => {
+        activeStream.close();
+        btn.disabled = false;
+        btn.innerHTML = "<span>🔍 Investigate</span>";
+        document.getElementById("pipelineStatus").textContent = "Error running investigation";
+        document.getElementById("pipelineStatus").className = "text-xs font-semibold text-rose-400";
+      };
+    }
+
+    function renderVerdict(res) {
+      const report = res.report;
+      const m = res.metrics;
+      const trace = res.trace;
+      document.getElementById("verdictSection").classList.remove("hidden");
+
+      const action = report.recommended_action;
+      const banner = document.getElementById("verdictBanner");
+      if (action === "BLOCK_AND_ESCALATE") {
+        banner.className = "rounded-2xl p-5 border bg-rose-950/40 border-rose-500/40 text-rose-100";
+      } else if (action === "ESCALATE") {
+        banner.className = "rounded-2xl p-5 border bg-amber-950/40 border-amber-500/40 text-amber-100";
+      } else {
+        banner.className = "rounded-2xl p-5 border bg-emerald-950/40 border-emerald-500/40 text-emerald-100";
+      }
+
+      document.getElementById("verdictAction").textContent = action;
+      document.getElementById("verdictConfidence").textContent = `${report.confidence} CONFIDENCE`;
+      document.getElementById("verdictPolicies").innerHTML = report.cited_policies
+        .map(p => `<span class="px-2.5 py-0.5 rounded-lg bg-black/30 border border-white/10 text-xs font-semibold">${p}</span>`)
+        .join("");
+
+      document.getElementById("metricLatency").textContent = `${m.latency_seconds}s`;
+      document.getElementById("metricTokens").textContent = Number(m.total_tokens).toLocaleString();
+      document.getElementById("metricCost").textContent = `$${Number(m.estimated_api_cost_usd).toFixed(5)}`;
+      document.getElementById("metricGuardrail").textContent = m.guardrail_passed ? "Passed" : "Failed";
+
+      const overrideTarget = action !== "APPROVE" ? "APPROVE" : "ESCALATE";
+      document.getElementById("overrideBtn").textContent = `↩️ Override to ${overrideTarget}`;
+
+      document.getElementById("keyFindingsList").innerHTML = report.key_evidence
+        .slice(0, 6)
+        .map(item => `<li>${item}</li>`)
+        .join("");
+      document.getElementById("sarSummaryText").textContent = report.sar_summary;
+
+      document.getElementById("investigatorSummary").innerHTML = marked.parse(trace.investigator_summary || "");
+      document.getElementById("policySummary").innerHTML = marked.parse(trace.policy_summary || "");
+      document.getElementById("rawSqlJson").textContent = JSON.stringify(trace.sql_evidence || {}, null, 2);
+    }
+
+    async function submitAudit(isOverride) {
+      if (!currentResult || !currentResult.report) return;
+      const r = currentResult.report;
+      const m = currentResult.metrics;
+      const finalAction = isOverride ? (r.recommended_action !== "APPROVE" ? "APPROVE" : "ESCALATE") : r.recommended_action;
+
+      const res = await fetch("/api/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          transaction_id: r.transaction_id,
+          ai_verdict: r.recommended_action,
+          analyst_final: finalAction,
+          policies: r.cited_policies.join(", "),
+          cost_usd: m.estimated_api_cost_usd
+        })
+      });
+      const data = await res.json();
+      auditLog = data.audit_log || [];
+      renderAuditLog();
+
+      const flash = document.getElementById("flashBanner");
+      flash.textContent = `${isOverride ? "Overridden to" : "Confirmed"} ${finalAction} and saved to persistent Audit Log.`;
+      flash.classList.remove("hidden");
+      switchTab("benchmark");
+    }
+
+    function renderAuditLog() {
+      document.getElementById("reviewedCount").textContent = auditLog.length;
+      const tbody = document.getElementById("auditTableBody");
+      const emptyMsg = document.getElementById("auditEmptyMsg");
+      if (!auditLog.length) {
+        tbody.innerHTML = "";
+        emptyMsg.classList.remove("hidden");
+        return;
+      }
+      emptyMsg.classList.add("hidden");
+      tbody.innerHTML = auditLog.map(row => `
+        <tr>
+          <td class="py-3 pr-4 whitespace-nowrap text-xs text-slate-400">${row.time || row.Time || ""}</td>
+          <td class="py-3 pr-4 font-mono text-xs">${row.transaction_short || row.Transaction || ""}</td>
+          <td class="py-3 pr-4 font-semibold">${row.ai_verdict || row["AI Verdict"] || ""}</td>
+          <td class="py-3 pr-4 font-semibold text-indigo-300">${row.analyst_final || row["Analyst Final"] || ""}</td>
+          <td class="py-3 pr-4 text-xs">${row.policies || row.Policies || ""}</td>
+          <td class="py-3 text-xs">$${Number(row.cost_usd ?? row["Cost ($)"] ?? 0).toFixed(5)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderBenchmark() {
+      if (!benchmarkData) return;
+      const s = benchmarkData.all_strong.summary;
+      const r = benchmarkData.routed.summary;
+      document.getElementById("benchTitle").textContent = `Day 5 Routing Benchmark (${r.num_cases} Unseen Cases)`;
+      document.getElementById("benchTableBody").innerHTML = `
+        <tr>
+          <td class="py-3 pr-4 font-medium">All-Strong (qwen4-max)</td>
+          <td class="py-3 pr-4">${s.triage_accuracy_pct}%</td>
+          <td class="py-3 pr-4">${s.citation_accuracy_pct}%</td>
+          <td class="py-3 pr-4">${s.avg_latency_sec} s</td>
+          <td class="py-3">$${Number(s.avg_cost_usd).toFixed(5)}</td>
+        </tr>
+        <tr class="bg-indigo-500/5">
+          <td class="py-3 pr-4 font-bold text-white">Routed (qwen4-35b-a3b + qwen4-max)</td>
+          <td class="py-3 pr-4 font-bold text-emerald-400">${r.triage_accuracy_pct}%</td>
+          <td class="py-3 pr-4 font-bold text-emerald-400">${r.citation_accuracy_pct}%</td>
+          <td class="py-3 pr-4 font-bold text-white">${r.avg_latency_sec} s</td>
+          <td class="py-3 font-bold text-emerald-400">$${Number(r.avg_cost_usd).toFixed(5)}</td>
+        </tr>
+      `;
+      document.getElementById("benchSavingsText").textContent =
+        `Smart routing saves ${benchmarkData.cost_savings_pct}% API cost per case with higher accuracy and lower latency.`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.className = "tab-btn pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition";
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.getElementById(`tabBtn-${tabName}`).className =
+        "tab-btn pb-3 text-sm font-bold border-b-2 border-indigo-500 text-white transition";
+    }
+
+    function jumpToAuditLog() {
+      document.getElementById("verdictSection").classList.remove("hidden");
+      document.getElementById("emptyPrompt").classList.add("hidden");
+      switchTab("benchmark");
+      document.getElementById("tab-benchmark").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function downloadReport() {
+      if (!currentResult || !currentResult.report) return;
+      const blob = new Blob([JSON.stringify(currentResult.report, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `case_${currentResult.report.transaction_id.slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    init();
+  </script>
+</body>
+</html>

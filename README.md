@@ -53,7 +53,7 @@ flowchart TD
     D --> E
     E --> F{"Guardrail Check: Valid JSON & Real Policy IDs?"}
     F -- "No (Retry Once)" --> E
-    F -- "Yes" --> G["Streamlit Analyst Dashboard (Case Report + SAR + Cost)"]
+    F -- "Yes" --> G["FastAPI + Tailwind Analyst Dashboard (Live SSE + SAR + Cost)"]
 ```
 
 ---
@@ -90,7 +90,7 @@ Tested on **25 unseen future transactions** (`10` clear fraud, `10` clear normal
 | **LLM & Agents** | Qwen API (DashScope / OpenRouter), `LangGraph`, `Pydantic` |
 | **Machine Learning** | `LightGBM`, `scikit-learn`, `SHAP` |
 | **Data & Retrieval** | `DuckDB` (SQL), `ChromaDB` (Vector DB), `BAAI/bge-small-en-v1.5` |
-| **Frontend** | `Streamlit` |
+| **Frontend & API** | `FastAPI`, `Uvicorn`, `Tailwind CSS`, `Chart.js` (SSE live streaming) |
 
 ---
 
@@ -120,8 +120,9 @@ python -m ml.train_model
 
 ### 4. Launch the Analyst Dashboard
 ```bash
-streamlit run app.py
+uvicorn api:app --reload
 ```
+Then open `http://127.0.0.1:8000` in your browser.
 
 ### 5. Run the Evaluation Benchmark
 ```bash
@@ -150,7 +151,10 @@ python -m eval.run_eval
 │   ├── test_cases.json            # 25 labeled evaluation transactions
 │   ├── run_eval.py                # Accuracy, latency & cost benchmark script
 │   └── benchmark_results.json     # Saved 25-case benchmark comparison results
-├── app.py                         # Interactive Streamlit fraud analyst dashboard
+├── api.py                         # FastAPI backend + SSE live agent streaming
+├── static/
+│   └── index.html                 # Tailwind CSS + Chart.js fintech dashboard
+├── Dockerfile                     # 1-container deployment (Hugging Face Spaces / Railway)
 ├── .env.example
 ├── requirements.txt
 └── plan.md                        # 7-day build roadmap
