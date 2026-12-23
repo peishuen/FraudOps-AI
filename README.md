@@ -2,6 +2,8 @@
 
 > **From raw fraud alert to auditable compliance report in seconds—powered by Hybrid ML (`LightGBM + SHAP`) and a cost-optimized team of Qwen AI agents.**
 
+**Live Demo:** [https://fraudops-ai-production.up.railway.app](https://fraudops-ai-production.up.railway.app/)
+
 ---
 
 ## The Problem
